@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx-configmap-envform
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      name: nginx
+
+  template:
+    metadata:
+      labels:
+        name: nginx
+
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+        envFrom:
+        - configMapRef:
+            name: app-config    
+

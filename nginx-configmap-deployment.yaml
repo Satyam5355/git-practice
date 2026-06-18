@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata: 
+  name: nginx-configmap-deployment
+
+spec: 
+  replicas: 1
+  
+  selector: 
+    matchLabels:
+      name: nginx
+
+  template:
+    metadata: 
+      labels:
+        name: nginx
+
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx
+
+        volumeMounts:
+        - name: nginx-volume
+          mountPath: /etc/config
+  
+      volumes:
+      - name: nginx-volume
+        configMap:
+          name: app-config
+   
